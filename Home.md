@@ -18,9 +18,6 @@ The SDK is currently targeting Java 1.8.
     4. [[Service Models]]
     5. [[Helper classes]]
     6. [[Version checking]]
-    7. [[Adaptive polling]]
-    8. [[Long-running sessions]]
-    9. [[Unit testing your integration]]
 2. AQTS code examples
     1. [[Finding the unique ID of a time-series]]
     2. [[Creating a time-series]]
