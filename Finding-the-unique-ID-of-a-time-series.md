@@ -39,12 +39,9 @@ public String getTimeSeriesUniqueId(String timeSeriesIdentifier) {
     TimeSeriesDescriptionListServiceResponse response = _client.Publish.get(new TimeSeriesDescriptionServiceRequest()
             .setLocationIdentifier(locationIdentifier));
 
-    TimeSeriesDescription timeSeriesDescription = Func.first(response.TimeSeriesDescriptions, new Predicate<TimeSeriesDescription>() {
-                @Override
-                public boolean apply(TimeSeriesDescription timeSeriesDescription) {
-                    return timeSeriesDescription.Identifier.equals(timeSeriesIdentifier);
-                }
-            });
+    TimeSeriesDescription timeSeriesDescription = Func.first(
+        response.TimeSeriesDescriptions,
+        t -> t.Identifier.equals(timeSeriesIdentifier));
 
     if (timeSeriesDescription == null)
         throw new IllegalArgumentException("Can't find '" + timeSeriesIdentifier + "' at location '"+ locationIdentifier + "'");
