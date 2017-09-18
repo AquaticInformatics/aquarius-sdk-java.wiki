@@ -7,7 +7,7 @@ The `appendPoints()` method below will append points to a time-series and wait f
 Basic logic:
 - Use the [getTimeSeriesUniqueId()](./Finding-the-unique-ID-of-a-time-series#gettimeseriesuniqueid) example method to the get the unique ID of the target time-series
 - Create a "fake" list of single point in time. Here we use March 22nd, World Water Day.
-- Use the `requestAndPollUntilComplete()` method to efficiently queue the job and poll until it completes.
+- Use the `pollUntilComplete()` method to efficiently queue the job and poll until it completes.
 - Throw an exception when something goes wrong
 
 ```java
@@ -37,14 +37,23 @@ public void appendPoints(String timeSeriesIdentifier) throws InterruptedExceptio
             .setUniqueId(uniqueId)
             .setPoints(points));
 
-    TimeSeriesAppendStatus pollResponse = null;
     Instant pollStart = Instant.now();
+    TimeSeriesAppendStatus pollResponse = pollUntilComplete(appendResponse.AppendRequestIdentifier);
+
+    Duration elapsed = Duration.between(pollStart, Instant.now());
+
+    System.out.format("Appended %d points (deleting %d points) in %s\n", pollResponse.NumberOfPointsAppended, pollResponse.NumberOfPointsDeleted, elapsed.toString());
+}
+
+private TimeSeriesAppendStatus pollUntilComplete(String appendRequestIdentifier) throws InterruptedException {
+    TimeSeriesAppendStatus pollResponse = null;
+
+    // Start polling AQTS quickly
     int pollDelayMilliseconds = 50;
 
-    // Poll until complete
     while(true) {
         pollResponse = _client.Acquisition.get(new GetTimeSeriesAppendStatus()
-                .setAppendRequestIdentifier(appendResponse.AppendRequestIdentifier));
+                .setAppendRequestIdentifier(appendRequestIdentifier));
 
         if (pollResponse.AppendStatus != AppendStatusCode.Pending)
             break;
@@ -58,9 +67,7 @@ public void appendPoints(String timeSeriesIdentifier) throws InterruptedExceptio
     if (pollResponse.AppendStatus != AppendStatusCode.Completed)
         throw new UnsupportedOperationException("Unexpected append status=" + pollResponse.AppendStatus);
 
-    Duration elapsed = Duration.between(pollStart, Instant.now());
-
-    System.out.format("Appended %d points (deleting %d points) in %s\n", pollResponse.NumberOfPointsAppended, pollResponse.NumberOfPointsDeleted, elapsed.toString());
+    return pollResponse;
 }
 
 private String getTimeSeriesUniqueId(String timeSeriesIdentifier) {
