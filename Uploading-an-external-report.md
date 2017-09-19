@@ -16,7 +16,7 @@ The bare minimum information required to attach an external report is:
 
 ### Uploading an external report using the SDK's `PostFileWithRequest<TResponse>()` method
 
-The multipart MIME spec is rather complex, but the SDK handles all these complexities for you, by providing a set of `PostFileWithRequest<TResponse>()` methods. The simplest form takes a .NET [FileInfo](https://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k(System.IO.FileInfo);k(TargetFrameworkMoniker-.NETFramework,Version%3Dv4.6.2);k(DevLang-csharp)&rd=true) object as the file to upload.
+The multipart MIME spec is rather complex, but the SDK handles all these complexities for you, by providing a set of `PostFileWithRequest<TResponse>()` methods. The simplest form takes a Java [File](https://docs.oracle.com/javase/8/docs/api/java/io/File.html) object as the file to upload.
 
 ```java
 import com.aquaticinformatics.aquarius.sdk.timeseries.AquariusClient;
@@ -42,7 +42,7 @@ private String getLocationUniqueId(String locationIdentifier) {
 }
 ```
 
-If the file content to upload doesn't exist on disk, there are overloaded methods that allow you to supply a filename and a stream separately. This would allow your integration to compose a file in-memory using a `MemoryStream` and upload it to AQTS.
+If the file content to upload doesn't exist on disk, there are overloaded methods that allow you to supply a filename and a stream separately. This would allow your integration to compose a file in-memory using a `InputStream` and upload it to AQTS.
 
 ### Uploading an external report via `curl`
 
