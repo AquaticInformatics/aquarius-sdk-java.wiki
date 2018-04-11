@@ -26,3 +26,5 @@ The SDK is currently targeting Java 1.8.
     5. [[Monitoring changes to a time-series]]
     6. [[Retrieving all the locations on an AQTS server]]
     7. [[Uploading an external report]]
+3. Troubleshooting tips
+    1. [[Capture your HTTP traffic]]
