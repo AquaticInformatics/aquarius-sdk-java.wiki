@@ -16,3 +16,4 @@ Using Fiddler with .NET programs is fairly automatic. Just launch Fiddler and le
 
 [This note](http://docs.telerik.com/fiddler/Configure-Fiddler/Tasks/ConfigureJavaApp) describes various ways to configure the Java runtime to route its requests through Fiddler's `http://127.0.0.1:8888` proxy address.
 
+[This note](https://blogs.msdn.microsoft.com/azureossds/2017/04/26/capture-java-vm-traffic-using-fiddler/) also gives some useful JVM configuration examples.
