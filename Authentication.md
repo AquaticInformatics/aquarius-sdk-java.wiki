@@ -6,7 +6,7 @@ try (AquariusClient client = AquariusClient.createConnectedClient("myserver", "m
 }
 ```
 
-The `AquariusClient` class implements `AutoCloseable`, so wrapping it in a `try(...)` with-resources statement is the preferred method to ensure proper resource handling. The authenticated session will be deleted by a `POST /session` request when the `close()` method is invoked.
+The `AquariusClient` class implements `AutoCloseable`, so wrapping it in a `try(...)` with-resources statement is the preferred method to ensure proper resource handling. The authenticated session will be deleted by a `DELETE /session` request when the `close()` method is invoked.
 
 If the supplied credentials are not valid, the `createConnectedClient()` method will throw a `WebServiceException` exception.
 
@@ -19,7 +19,7 @@ The above rules mean that the `"myserver"` and `"http://myserver"` string values
 
 ### Password encryption
 
-TODO: Have the `CreateConnectedClient()` method encrypt the password using the AQTS server's public key before POSTing the authentication request. The .NET SDK is currently doing this encryption.
+The `createConnectedClient()` method encrypts the password using the AQTS server's public key before POSTing the authentication request.
 
 While this will prevent the password from being transmitted in plain text over an HTTP connection, the POST request itself is still vulnerable to a replay-attack.
 
