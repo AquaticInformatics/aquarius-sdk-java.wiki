@@ -6,7 +6,7 @@ The `createBasicTimeSeries()` method below will take a `<Parameter>.<Label>@<Loc
 
 Basic logic:
 
-- Use a regular express to parse the identifier string into its parameter, label, and location string components
+- Use a regular expression to parse the identifier string into its parameter, label, and location string components
 - Get the matching location uniqueID from the Publish API
 - Get the default monitoring method code from the Provisioning API
 - Get the matching parameter DTO from the Provisioning API
@@ -14,7 +14,7 @@ Basic logic:
 - Use a configurable default gap-tolerance when possible
 - Make the POST request on the Provisioning API to create the time-series
 - Return the unique ID of the created time-series.
-- Throw an exception is something goes wrong
+- Throw an exception if something goes wrong
 
 ```java
 import com.aquaticinformatics.aquarius.sdk.timeseries.AquariusClient;
