@@ -109,7 +109,6 @@ private static int _defaultGapToleranceMinutes = 0; // TODO: change this as need
 private static final Duration NoGaps = Duration.ofSeconds(Long.MAX_VALUE);
 
 private static final List<Provisioning.InterpolationType> InterpolationTypesWithNoGaps = java.util.Arrays.asList(new Provisioning.InterpolationType[]{
-        Provisioning.InterpolationType.PrecedingTotals,
         Provisioning.InterpolationType.InstantaneousTotals,
         Provisioning.InterpolationType.DiscreteValues});
 ```
