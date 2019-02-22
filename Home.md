@@ -21,10 +21,11 @@ The SDK is currently targeting Java 1.8.
 2. AQTS code examples
     1. [[Finding the unique ID of a time-series]]
     2. [[Creating a time-series]]
-    3. [[Appending points to a basic time-series]]
-    4. [[Appending points to a reflected time-series]]
-    5. [[Monitoring changes to a time-series]]
-    6. [[Retrieving all the locations on an AQTS server]]
-    7. [[Uploading an external report]]
+    3. [[Creating a derived time-series]]
+    4. [[Appending points to a basic time-series]]
+    5. [[Appending points to a reflected time-series]]
+    6. [[Monitoring changes to a time-series]]
+    7. [[Retrieving all the locations on an AQTS server]]
+    8. [[Uploading an external report]]
 3. Troubleshooting tips
     1. [[Capture your HTTP traffic]]
