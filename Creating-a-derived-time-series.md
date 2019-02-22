@@ -1,0 +1,1 @@
+The same API guidance from the [.NET SDK Wiki](https://github.com/AquaticInformatics/aquarius-sdk-net/wiki/Creating-a-derived-time-series) applies to creating derived time-series using the Java SDK.
