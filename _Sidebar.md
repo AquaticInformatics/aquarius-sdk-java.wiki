@@ -1,3 +1,4 @@
+0. [SDK design philosophy](https://github.com/AquaticInformatics/aquarius-sdk-net/wiki#0-sdk-design-philosophy) (on the .NET SDK wiki)
 1. AQTS client concepts
     1. [[Authentication]]
     2. [[Standard Request/Response DTO Pattern]]
